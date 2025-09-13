@@ -1,0 +1,31 @@
+body {
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* === Map Box === */
+.map-container {
+  margin: 20px auto;
+  padding: 10px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#map {
+  height: 70vh;   /* keep consistent */
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* === Priority Labels (for train dropdown / info panels) === */
+.priority-high {
+  color: #065f46; /* green-900 */
+  font-weight: bold;
+}
+.priority-medium {
+  color: #1e3a8a; /* blue-900 */
+  font-weight: bol
+
+
+

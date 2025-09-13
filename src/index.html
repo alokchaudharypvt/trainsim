@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATI-RAKSH</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Leaflet MarkerCluster -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+  <style>
+    body {
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    #map {
+      height: 70vh;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+  <!-- Simulation Section -->
+  <section id="simulation" class="max-w-3xl mx-auto mt-10 p-6 bg-white shadow-lg rounded-xl">
+    <h2 class="text-2xl font-bold mb-4 text-[#1e3a8a]">Run Simulation</h2>
+
+    <label class="block mb-2 font-semibold">Select Train</label>
+    <select id="trainSelect" class="border rounded p-2 w-full mb-4">
+      <option value="">-- Select Train --</option>
+    </select>
+
+    <label class="block mb-2 font-semibold">Set Delay (mins)</label>
+    <input type="range" id="delayRange" min="0" max="120" value="0" class="w-full mb-2" />
+    <p id="delayValue" class="mb-4 text-[#1e3a8a] font-bold">Delay: 0 mins</p>
+
+    <label class="block mb-2 font-semibold">Set Train Priority</label>
+    <select id="prioritySelect" class="border rounded p-2 w-full mb-4">
+      <option value="3">Passenger Express (High)</option>
+      <option value="2">Mail / Express</option>
+      <option value="1">Local Passenger</option>
+      <option value="0">Freight (Low)</option>
+    </select>
+    <button onclick="applyPriority()" class="bg-purple-700 text-white px-4 py-2 rounded-lg mt-2 hover:bg-purple-800">
+      Update Priority
+    </button>
+
+    <div class="flex gap-4 mt-6">
+      <button onclick="applySimulation()" class="bg-[#1e3a8a] text-white px-4 py-2 rounded-lg hover:bg-[#1e40af]">
+        Apply Simulation
+      </button>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section id="map-box" class="max-w-5xl mx-auto mt-10 shadow-lg rounded-xl bg-white p-4">
+    <h2 class="text-2xl font-bold mb-4 text-[#1e3a8a]">Live Train Map</h2>
+    <div id="map"></div>
+  </section>
+
+  <!-- JS -->
+  <script src="map.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
